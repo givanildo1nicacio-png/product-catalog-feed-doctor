@@ -1,0 +1,272 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "index": {
+        "type": "integer",
+        "description": "1-based position of the product in the input",
+        "nullable": true,
+        "example": 1
+      },
+      "id": {
+        "type": "string",
+        "description": "Cleaned product id/SKU (null when missing)",
+        "nullable": true,
+        "example": "CAM-001"
+      },
+      "title": {
+        "type": "string",
+        "description": "Cleaned title, whitespace collapsed",
+        "nullable": true,
+        "example": "Camiseta Básica Algodão Masculina Preta Tamanho M"
+      },
+      "titleLength": {
+        "type": "integer",
+        "description": "Title length in characters (Google limit 150)",
+        "nullable": true,
+        "example": 48
+      },
+      "description": {
+        "type": "string",
+        "description": "Cleaned description",
+        "nullable": true,
+        "example": "Camiseta básica de algodão penteado."
+      },
+      "price": {
+        "type": "number",
+        "description": "Parsed numeric price",
+        "nullable": true,
+        "example": 79.9
+      },
+      "priceFormatted": {
+        "type": "string",
+        "description": "Feed price format, e.g. 79.90 BRL",
+        "nullable": true,
+        "example": "79.90 BRL"
+      },
+      "priceDisplay": {
+        "type": "string",
+        "description": "Human pt-BR price display",
+        "nullable": true,
+        "example": "R$ 79,90"
+      },
+      "salePrice": {
+        "type": "number",
+        "description": "Parsed numeric sale price (null when absent)",
+        "nullable": true,
+        "example": 59.9
+      },
+      "salePriceFormatted": {
+        "type": "string",
+        "description": "Feed sale price format",
+        "nullable": true,
+        "example": "59.90 BRL"
+      },
+      "salePriceDisplay": {
+        "type": "string",
+        "description": "Human pt-BR sale price display",
+        "nullable": true,
+        "example": "R$ 59,90"
+      },
+      "currency": {
+        "type": "string",
+        "description": "ISO 4217 currency code",
+        "nullable": true,
+        "example": "BRL"
+      },
+      "gtin": {
+        "type": "string",
+        "description": "GTIN/EAN digits only (null when missing)",
+        "nullable": true,
+        "example": "4006381333931"
+      },
+      "gtinValid": {
+        "type": "boolean",
+        "description": "GTIN check-digit result; null when no GTIN was given",
+        "nullable": true,
+        "example": true
+      },
+      "brand": {
+        "type": "string",
+        "description": "Brand/marca",
+        "nullable": true,
+        "example": "Marca Exemplo"
+      },
+      "mpn": {
+        "type": "string",
+        "description": "Manufacturer part number, when given",
+        "nullable": true,
+        "example": null
+      },
+      "imageLink": {
+        "type": "string",
+        "description": "Image URL as given (format checked only, never fetched)",
+        "nullable": true,
+        "example": "https://loja-exemplo.com.br/imagens/cam-001.jpg"
+      },
+      "link": {
+        "type": "string",
+        "description": "Product page URL as given (format checked only, never fetched)",
+        "nullable": true,
+        "example": "https://loja-exemplo.com.br/produtos/cam-001"
+      },
+      "availability": {
+        "type": "string",
+        "description": "Mapped availability: in_stock, out_of_stock, preorder or backorder",
+        "nullable": true,
+        "example": "in_stock"
+      },
+      "condition": {
+        "type": "string",
+        "description": "Mapped condition: new, refurbished or used",
+        "nullable": true,
+        "example": "new"
+      },
+      "googleProductCategory": {
+        "type": "string",
+        "description": "Google product category as given",
+        "nullable": true,
+        "example": "Vestuário e acessórios > Roupas > Camisetas"
+      },
+      "productType": {
+        "type": "string",
+        "description": "Your internal product type",
+        "nullable": true,
+        "example": "Vestuário > Camisetas"
+      },
+      "duplicateId": {
+        "type": "boolean",
+        "description": "True when another product shares this id",
+        "nullable": true,
+        "example": false
+      },
+      "duplicateGtin": {
+        "type": "boolean",
+        "description": "True when another product shares this GTIN",
+        "nullable": true,
+        "example": false
+      },
+      "missingRequiredFields": {
+        "type": "array",
+        "description": "Required fields that are missing (id,title,description,link,imageLink,price,availability,condition,brand/gtin)",
+        "nullable": true,
+        "example": [],
+        "items": {
+          "type": "string"
+        }
+      },
+      "issues": {
+        "type": "array",
+        "description": "Problems found: {field, severity error|warning, message and suggestion in PT-BR}",
+        "nullable": true,
+        "example": [],
+        "items": {
+          "type": "object"
+        }
+      },
+      "errorCount": {
+        "type": "integer",
+        "description": "Number of error-severity issues",
+        "nullable": true,
+        "example": 0
+      },
+      "warningCount": {
+        "type": "integer",
+        "description": "Number of warning-severity issues",
+        "nullable": true,
+        "example": 0
+      },
+      "ready": {
+        "type": "boolean",
+        "description": "True when there are no error-severity issues",
+        "nullable": true,
+        "example": true
+      },
+      "score": {
+        "type": "integer",
+        "description": "0-100 quality score (100 minus 25 per error, 5 per warning)",
+        "nullable": true,
+        "example": 100
+      }
+    },
+    "required": [],
+    "additionalProperties": true
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "description": "One row per product checked, with cleaned feed fields, issues and ready flag.",
+      "transformation": {
+        "fields": [
+          "index",
+          "id",
+          "title",
+          "priceFormatted",
+          "availability",
+          "condition",
+          "gtin",
+          "gtinValid",
+          "ready",
+          "score",
+          "errorCount",
+          "warningCount"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "index": {
+            "label": "index",
+            "format": "number"
+          },
+          "id": {
+            "label": "id",
+            "format": "text"
+          },
+          "title": {
+            "label": "title",
+            "format": "text"
+          },
+          "priceFormatted": {
+            "label": "priceFormatted",
+            "format": "text"
+          },
+          "availability": {
+            "label": "availability",
+            "format": "text"
+          },
+          "condition": {
+            "label": "condition",
+            "format": "text"
+          },
+          "gtin": {
+            "label": "gtin",
+            "format": "text"
+          },
+          "gtinValid": {
+            "label": "gtinValid",
+            "format": "boolean"
+          },
+          "ready": {
+            "label": "ready",
+            "format": "boolean"
+          },
+          "score": {
+            "label": "score",
+            "format": "number"
+          },
+          "errorCount": {
+            "label": "errorCount",
+            "format": "number"
+          },
+          "warningCount": {
+            "label": "warningCount",
+            "format": "number"
+          }
+        }
+      }
+    }
+  }
+}
